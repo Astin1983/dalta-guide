@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三角洲行动 - 全攻略站</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #0a0e14;
+            color: #e0e4ea;
+            line-height: 1.6;
+        }
+        a { color: #4fc3f7; text-decoration: none; }
+        a:hover { color: #81d4fa; }
+
+        /* ===== Header ===== */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(10,14,20,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(79,195,247,0.15);
+            padding: 0 24px;
+            height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        header .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 22px; font-weight: 800;
+            background: linear-gradient(135deg, #4fc3f7, #ff6f00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header .logo span { font-size: 18px; }
+        header nav { display: flex; gap: 24px; }
+        header nav a {
+            font-size: 14px; font-weight: 500; color: #a0a8b4;
+            transition: color .2s;
+            position: relative;
+        }
+        header nav a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+            height: 2px; background: #4fc3f7; transform: scaleX(0);
+            transition: transform .2s;
+        }
+        header nav a:hover { color: #e0e4ea; }
+        header nav a:hover::after { transform: scaleX(1); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 26px; height: 2px; background: #a0a8b4; border-radius: 2px; transition: .3s; }
+
+        /* ===== Hero ===== */
+        .hero {
+            margin-top: 64px;
+            min-height: 85vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0e14 0%, #1a2a3a 50%, #0d1b2a 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(79,195,247,0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(255,111,0,0.04) 0%, transparent 40%);
+            animation: heroGlow 10s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow { 0% { transform: translate(0,0); } 100% { transform: translate(-5%,5%); } }
+        .hero-content { position: relative; z-index: 1; padding: 40px 24px; max-width: 800px; }
+        .hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 900; margin-bottom: 16px; }
+        .hero h1 .accent { background: linear-gradient(135deg, #4fc3f7, #ff6f00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: clamp(16px, 2vw, 20px); color: #8a94a0; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 14px 36px; border-radius: 8px; font-size: 16px; font-weight: 600;
+            border: none; cursor: pointer; transition: all .25s;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary { background: linear-gradient(135deg, #4fc3f7, #0288d1); color: #fff; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79,195,247,0.3); }
+        .btn-outline { background: transparent; border: 2px solid rgba(79,195,247,0.4); color: #4fc3f7; }
+        .btn-outline:hover { border-color: #4fc3f7; background: rgba(79,195,247,0.08); transform: translateY(-2px); }
+
+        /* ===== Stats ===== */
+        .stats {
+            display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+            padding: 60px 24px; background: #0d1219;
+        }
+        .stat-item { text-align: center; }
+        .stat-item .num { font-size: 36px; font-weight: 800; color: #4fc3f7; }
+        .stat-item .label { font-size: 14px; color: #6a7280; margin-top: 4px; }
+
+        /* ===== Section Common ===== */
+        section { padding: 80px 24px; }
+        .section-title {
+            text-align: center; margin-bottom: 48px;
+        }
+        .section-title h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin-bottom: 12px; }
+        .section-title p { color: #6a7280; font-size: 16px; max-width: 600px; margin: 0 auto; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* ===== Guide Cards ===== */
+        .guide-tabs {
+            display: flex; justify-content: center; gap: 8px; margin-bottom: 40px; flex-wrap: wrap;
+        }
+        .guide-tab {
+            padding: 10px 28px; border-radius: 8px; border: 1px solid rgba(79,195,247,0.2);
+            background: transparent; color: #8a94a0; cursor: pointer; font-size: 15px; font-weight: 600;
+            transition: all .25s;
+        }
+        .guide-tab.active, .guide-tab:hover { background: rgba(79,195,247,0.12); border-color: #4fc3f7; color: #4fc3f7; }
+        .guide-tab .badge {
+            display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px;
+            margin-left: 6px; font-weight: 700;
+        }
+        .badge-green { background: rgba(76,175,80,0.2); color: #66bb6a; }
+        .badge-blue { background: rgba(79,195,247,0.15); color: #4fc3f7; }
+        .badge-orange { background: rgba(255,111,0,0.2); color: #ff9100; }
+
+        .guides-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+        .guides-grid.active { display: grid; }
+        .guide-card {
+            background: #121a25; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px;
+            padding: 28px; transition: all .3s; cursor: default;
+        }
+        .guide-card:hover { border-color: rgba(79,195,247,0.25); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+        .guide-card .icon { font-size: 32px; margin-bottom: 12px; }
+        .guide-card h3 { font-size: 18px; margin-bottom: 8px; }
+        .guide-card p { color: #6a7280; font-size: 14px; line-height: 1.7; }
+        .guide-card .tags { margin-top: 16px; display: flex; gap: 6px; flex-wrap: wrap; }
+        .guide-card .tags span {
+            font-size: 12px; padding: 3px 10px; border-radius: 6px;
+            background: rgba(79,195,247,0.08); color: #4fc3f7;
+        }
+        .guide-card .read-more {
+            display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 600;
+            color: #4fc3f7;
+        }
+        .guide-card .read-more:hover { color: #81d4fa; }
+
+        /* ===== Weapons Section ===== */
+        .weapons-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;
+        }
+        .weapon-card {
+            background: #121a25; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px;
+            padding: 20px; text-align: center; transition: all .3s;
+        }
+        .weapon-card:hover { border-color: rgba(79,195,247,0.2); transform: translateY(-3px); }
+        .weapon-card .emoji { font-size: 40px; margin-bottom: 8px; }
+        .weapon-card h4 { font-size: 16px; margin-bottom: 4px; }
+        .weapon-card .type { font-size: 12px; color: #6a7280; }
+        .weapon-card .stat-bar { margin-top: 12px; }
+        .weapon-card .stat-row { display: flex; justify-content: space-between; font-size: 12px; color: #8a94a0; margin-bottom: 3px; }
+        .weapon-card .stat-row .bar { flex: 1; height: 4px; background: #1e2a38; border-radius: 4px; margin: 0 8px; align-self: center; }
+        .weapon-card .stat-row .bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #4fc3f7, #0288d1); }
+
+        /* ===== Forum ===== */
+        .forum-section { background: linear-gradient(180deg, #0a0e14 0%, #0d1219 100%); }
+        .forum-header {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+            margin-bottom: 32px;
+        }
+        .forum-header .btn { padding: 10px 24px; font-size: 14px; }
+        .forum-posts { display: flex; flex-direction: column; gap: 12px; }
+        .forum-post {
+            background: #121a25; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px;
+            padding: 20px 24px; display: flex; align-items: center; gap: 16px; transition: all .25s;
+            cursor: default;
+        }
+        .forum-post:hover { border-color: rgba(79,195,247,0.15); }
+        .forum-post .avatar {
+            width: 44px; height: 44px; border-radius: 50%; background: #1e2a38;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .forum-post .post-body { flex: 1; min-width: 0; }
+        .forum-post .post-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+        .forum-post .post-meta { font-size: 12px; color: #6a7280; display: flex; gap: 16px; flex-wrap: wrap; }
+        .forum-post .post-meta .tag {
+            padding: 1px 8px; border-radius: 4px; background: rgba(79,195,247,0.08); color: #4fc3f7;
+        }
+        .forum-post .post-stats { text-align: right; flex-shrink: 0; }
+        .forum-post .post-stats div { font-size: 14px; color: #8a94a0; }
+        .forum-post .post-stats .label { font-size: 11px; color: #5a6270; }
+
+        /* Forum Post Form (hidden by default) */
+        .forum-form-overlay {
+            display: none; position: fixed; inset: 0; z-index: 200;
+            background: rgba(0,0,0,0.6); align-items: center; justify-content: center;
+            padding: 24px;
+        }
+        .forum-form-overlay.show { display: flex; }
+        .forum-form {
+            background: #121a25; border: 1px solid rgba(79,195,247,0.2); border-radius: 16px;
+            padding: 32px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto;
+        }
+        .forum-form h3 { font-size: 20px; margin-bottom: 20px; }
+        .forum-form label { font-size: 14px; font-weight: 600; display: block; margin-bottom: 6px; color: #8a94a0; }
+        .forum-form input, .forum-form select, .forum-form textarea {
+            width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);
+            background: #0d1219; color: #e0e4ea; font-size: 14px; margin-bottom: 16px;
+            transition: border-color .2s; font-family: inherit;
+        }
+        .forum-form input:focus, .forum-form select:focus, .forum-form textarea:focus {
+            outline: none; border-color: #4fc3f7;
+        }
+        .forum-form textarea { min-height: 120px; resize: vertical; }
+        .forum-form .form-btns { display: flex; gap: 12px; justify-content: flex-end; }
+        .btn-close {
+            padding: 10px 24px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+            background: transparent; color: #8a94a0; cursor: pointer; font-size: 14px; font-weight: 600;
+        }
+        .btn-close:hover { background: rgba(255,255,255,0.05); }
+        .btn-submit {
+            padding: 10px 24px; border-radius: 8px; border: none;
+            background: linear-gradient(135deg, #4fc3f7, #0288d1); color: #fff;
+            cursor: pointer; font-size: 14px; font-weight: 600;
+        }
+        .btn-submit:hover { opacity: 0.9; }
+
+        /* ===== Tips ===== */
+        .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .tip-card {
+            background: #121a25; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px;
+            padding: 24px; position: relative; overflow: hidden;
+        }
+        .tip-card .tip-num {
+            position: absolute; top: -10px; right: -10px; font-size: 72px; font-weight: 900;
+            color: rgba(79,195,247,0.06); line-height: 1;
+        }
+        .tip-card .tip-icon { font-size: 28px; margin-bottom: 12px; }
+        .tip-card h4 { font-size: 16px; margin-bottom: 6px; }
+        .tip-card p { font-size: 14px; color: #6a7280; line-height: 1.7; }
+
+        /* ===== Footer ===== */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 48px 24px 32px; text-align: center;
+        }
+        footer .links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
+        footer .links a { font-size: 14px; color: #6a7280; }
+        footer .links a:hover { color: #8a94a0; }
+        footer p { font-size: 13px; color: #4a5260; }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: #1a2a3a; color: #e0e4ea; padding: 14px 28px; border-radius: 8px;
+            border: 1px solid rgba(79,195,247,0.3); font-size: 14px;
+            opacity: 0; transition: opacity .4s; z-index: 300;
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            header nav { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: rgba(10,14,20,0.98); padding: 20px; gap: 16px; border-bottom: 1px solid rgba(79,195,247,0.1); }
+            header nav.open { display: flex; }
+            .hamburger { display: flex; }
+            .stats { gap: 24px; }
+            .guides-grid { grid-template-columns: 1fr; }
+            .forum-post { flex-wrap: wrap; }
+            .forum-post .post-stats { text-align: left; }
+            section { padding: 48px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+    <div class="logo">🎯 三角洲攻略 <span>｜全攻略站</span></div>
+    <nav id="nav">
+        <a href="#guides">攻略中心</a>
+        <a href="#weapons">枪械库</a>
+        <a href="#tips">技巧心得</a>
+        <a href="#forum">玩家论坛</a>
+    </nav>
+    <div class="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+    </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>🎮 三角洲行动<br><span class="accent">从入门到精通</span></h1>
+        <p>无论你是刚踏入战场的新兵，还是身经百战的老将，这里都有你需要的攻略、枪械数据和实战心得。加入千万玩家的战术社区！</p>
+        <div class="hero-btns">
+            <a href="#guides" class="btn btn-primary">📖 查看攻略</a>
+            <a href="#forum" class="btn btn-outline">💬 进入论坛</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Stats ===== -->
+<div class="stats">
+    <div class="stat-item"><div class="num">50+</div><div class="label">精品攻略</div></div>
+    <div class="stat-item"><div class="num">30+</div><div class="label">枪械数据</div></div>
+    <div class="stat-item"><div class="num">10K+</div><div class="label">活跃玩家</div></div>
+    <div class="stat-item"><div class="num">99%</div><div class="label">胜率提升</div></div>
+</div>
+
+<!-- ===== Guides ===== -->
+<section id="guides">
+    <div class="container">
+        <div class="section-title">
+            <h2>📚 攻略中心</h2>
+            <p>针对不同阶段的玩家，提供量身定制的战术指南与进阶技巧</p>
+        </div>
+
+        <div class="guide-tabs">
+            <button class="guide-tab active" onclick="switchGuide('beginner', this)">
+                🐣 新手入门 <span class="badge badge-green">NEW</span>
+            </button>
+            <button class="guide-tab" onclick="switchGuide('intermediate', this)">
+                ⚡ 进阶提升 <span class="badge badge-blue">HOT</span>
+            </button>
+            <button class="guide-tab" onclick="switchGuide('advanced', this)">
+                🔥 高手殿堂 <span class="badge badge-orange">ELITE</span>
+            </button>
+        </div>
+
+        <!-- Beginner -->
+        <div id="beginner" class="guides-grid active">
+            <div class="guide-card">
+                <div class="icon">🎯</div>
+                <h3>基础操作速成</h3>
+                <p>从移动、瞄准到射击节奏，掌握三角洲行动的核心操作机制。了解键位设置、灵敏度调校和基础身法。</p>
+                <div class="tags"><span>操作</span><span>萌新</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🗺️</div>
+                <h3>地图全解析</h3>
+                <p>各大地图的点位、掩体、交火热点全标注。教你快速熟悉地图结构，避免迷路被偷侧身。</p>
+                <div class="tags"><span>地图</span><span>点位</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🔫</div>
+                <h3>新手推荐枪械</h3>
+                <p>后坐力小、容错率高的入门武器推荐，附配件搭配方案。让你在初期就能打出稳定战绩。</p>
+                <div class="tags"><span>枪械</span><span>配装</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🛡️</div>
+                <h3>生存技巧指南</h3>
+                <p>如何判断安全区、合理使用药品、避免被老六偷袭。活下来才有输出！</p>
+                <div class="tags"><span>生存</span><span>意识</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">👥</div>
+                <h3>组队配合入门</h3>
+                <p>三人小队如何分工、如何报点、如何相互救援。新手车队必看的协作指南。</p>
+                <div class="tags"><span>组队</span><span>配合</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">⚙️</div>
+                <h3>设置优化指南</h3>
+                <p>画质设置、灵敏度配置、操作布局推荐。让你的设备和手感达到最佳状态。</p>
+                <div class="tags"><span>设置</span><span>优化</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+        </div>
+
+        <!-- Intermediate -->
+        <div id="intermediate" class="guides-grid">
+            <div class="guide-card">
+                <div class="icon">🎯</div>
+                <h3>压枪技巧进阶</h3>
+                <p>不同武器的弹道规律详解，配合配件调整的进阶压枪手法。从"能打中"到"指哪打哪"。</p>
+                <div class="tags"><span>压枪</span><span>进阶</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">⚡</div>
+                <h3>身法进阶教学</h3>
+                <p>滑铲跳、拜年枪、闪身枪等高级身法操作详解，在实战中打出意想不到的击杀。</p>
+                <div class="tags"><span>身法</span><span>操作</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">💣</div>
+                <h3>投掷物高阶用法</h3>
+                <p>烟雾弹封路、闪光弹清点、手雷预判雷点——投掷物是改变战局的关键。</p>
+                <div class="tags"><span>投掷物</span><span>战术</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">📊</div>
+                <h3>数据分析：如何提升K/D</h3>
+                <p>通过复盘数据分析自己的短板，针对性训练。告别无脑冲，学会计算每一波的收益。</p>
+                <div class="tags"><span>数据</span><span>复盘</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🏃</div>
+                <h3>节奏控制与转点</h3>
+                <p>如何判断进攻和防守的时机，合理转点、卡点。掌握战场节奏才能掌控胜负。</p>
+                <div class="tags"><span>节奏</span><span>战术</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🔧</div>
+                <h3>进阶配装方案</h3>
+                <p>针对不同地图和战术风格的武器配装方案，让你的武器发挥最大效能。</p>
+                <div class="tags"><span>配装</span><span>进阶</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+        </div>
+
+        <!-- Advanced -->
+        <div id="advanced" class="guides-grid">
+            <div class="guide-card">
+                <div class="icon">🧠</div>
+                <h3>高端局意识流</h3>
+                <p>读图、读对手、读局势——高端局不再拼枪法，而是拼预判和决策能力。</p>
+                <div class="tags"><span>意识</span><span>高端</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">👑</div>
+                <h3>职业级战术配合</h3>
+                <p>职业战队级别的分工、拉枪线、交叉火力、战术道具配合体系详解。</p>
+                <div class="tags"><span>战术</span><span>职业</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🎯</div>
+                <h3>百发百中：预瞄与预判</h3>
+                <p>将准星永远放在敌人可能出现的位置，将TTK（击杀时间）压缩到极致。</p>
+                <div class="tags"><span>预瞄</span><span>高手</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🗣️</div>
+                <h3>高效沟通体系</h3>
+                <p>建立团队专属的报点术语、信息传递规范和专业指挥体系。</p>
+                <div class="tags"><span>沟通</span><span>指挥</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">📈</div>
+                <h3>排位冲分攻略</h3>
+                <p>了解排位机制、赛季节奏、英雄/干员池深度和版本答案，高效上分。</p>
+                <div class="tags"><span>排位</span><span>冲分</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🎮</div>
+                <h3>版本更新解读</h3>
+                <p>第一时间解析版本更新内容，分析枪械平衡调整和Meta变化趋势。</p>
+                <div class="tags"><span>版本</span><span>Meta</span></div>
+                <a class="read-more">阅读全文 →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Weapons ===== -->
+<section id="weapons" style="background:#0d1219;">
+    <div class="container">
+        <div class="section-title">
+            <h2>🔫 枪械数据库</h2>
+            <p>各主流武器性能数据一览，帮你选择最适合自己的作战利器</p>
+        </div>
+        <div class="weapons-grid">
+            <div class="weapon-card">
+                <div class="emoji">🐉</div>
+                <h4>M4A1</h4>
+                <div class="type">突击步枪 | 全面均衡</div>
+                <div class="stat-bar">
+                    <div class="stat-row">射速 <span class="bar"><div class="bar-fill" style="width:75%"></div></span> 75</div>
+                    <div class="stat-row">伤害 <span class="bar"><div class="bar-fill" style="width:65%"></div></span> 65</div>
+                    <div class="stat-row">稳定 <span class="bar"><div class="bar-fill" style="width:80%"></div></span> 80</div>
+                </div>
+            </div>
+            <div class="weapon-card">
+                <div class="emoji">🔵</div>
+                <h4>AK-47</h4>
+                <div class="type">突击步枪 | 高伤害</div>
+                <div class="stat-bar">
+                    <div class="stat-row">射速 <span class="bar"><div class="bar-fill" style="width:60%"></div></span> 60</div>
+                    <div class="stat-row">伤害 <span class="bar"><div class="bar-fill" style="width:90%"></div></span> 90</div>
+                    <div class="stat-row">稳定 <span class="bar"><div class="bar-fill" style="width:50%"></div></span> 50</div>
+                </div>
+            </div>
+            <div class="weapon-card">
+                <div class="emoji">🦅</div>
+                <h4>狙击步枪 AWM</h4>
+                <div class="type">狙击枪 | 一枪致命</div>
+                <div class="stat-bar">
+                    <div class="stat-row">射速 <span class="bar"><div class="bar-fill" style="width:20%"></div></span> 20</div>
+                    <div class="stat-row">伤害 <span class="bar"><div class="bar-fill" style="width:100%"></div></span> 100</div>
+                    <div class="stat-row">稳定 <span class="bar"><div class="bar-fill" style="width:40%"></div></span> 40</div>
+                </div>
+            </div>
+            <div class="weapon-card">
+                <div class="emoji">⚡</div>
+                <h4>Vector</h4>
+                <div class="type">冲锋枪 | 极致射速</div>
+                <div class="stat-bar">
+                    <div class="stat-row">射速 <span class="bar"><div class="bar-fill" style="width:95%"></div></span> 95</div>
+                    <div class="stat-row">伤害 <span class="bar"><div class="bar-fill" style="width:45%"></div></span> 45</div>
+                    <div class="stat-row">稳定 <span class="bar"><div class="bar-fill" style="width:60%"></div></span> 60</div>
+                </div>
+            </div>
+            <div class="weapon-card">
+                <div class="emoji">💥</div>
+                <h4>霰弹枪 M1014</h4>
+                <div class="type">霰弹枪 | 近战之王</div>
+                <div class="stat-bar">
+                    <div class="stat-row">射速 <span class="bar"><div class="bar-fill" style="width:30%"></div></span> 30</div>
+                    <div class="stat-row">伤害 <span class="bar"><div class="bar-fill" style="width:95%"></div></span> 95</div>
+                    <div class="stat-row">稳定 <span class="bar"><div class="bar-fill" style="width:30%"></div></span> 30</div>
+                </div>
+            </div>
+            <div class="weapon-card">
+                <div class="emoji">🎯</div>
+                <h4>SCAR-L</h4>
+                <div class="type">突击步枪 | 中距离王</div>
+                <div class="stat-bar">
+                    <div class="stat-row">射速 <span class="bar"><div class="bar-fill" style="width:65%"></div></span> 65</div>
+                    <div class="stat-row">伤害 <span class="bar"><div class="bar-fill" style="width:75%"></div></span> 75</div>
+                    <div class="stat-row">稳定 <span class="bar"><div class="bar-fill" style="width:70%"></div></span> 70</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Tips ===== -->
+<section id="tips">
+    <div class="container">
+        <div class="section-title">
+            <h2>💡 实战技巧</h2>
+            <p>来自高分玩家的实战经验总结，每一条都能帮你提升战斗水平</p>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-num">01</div>
+                <div class="tip-icon">👂</div>
+                <h4>听声辨位</h4>
+                <p>脚步声、换弹声、开镜声都有不同的音效特征。调高脚步声音量，配合立体声耳机能精确判断敌人方位。</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-num">02</div>
+                <div class="tip-icon">🔄</div>
+                <h4>打完就换位</h4>
+                <p>击杀一个敌人后立即换位，敌人队友会根据枪声和死亡标记来你刚才的位置。保持移动才能生存。</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-num">03</div>
+                <div class="tip-icon">📦</div>
+                <h4>合理舔包</h4>
+                <p>先确认周围安全再舔包。舔包前先扔烟雾弹掩护。不要为了一个配件白送人头。</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-num">04</div>
+                <div class="tip-icon">🗡️</div>
+                <h4>近战先手</h4>
+                <p>转角遇到敌人时，近战攻击比举枪射击更快。特别是在贴脸距离，一刀可能直接带走。</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-num">05</div>
+                <div class="tip-icon">🌫️</div>
+                <h4>烟雾弹战术</h4>
+                <p>烟雾弹不只是掩护撤退用的。它可以用来封锁敌人视线、假装进攻方向、掩护队友拉枪线。</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-num">06</div>
+                <div class="tip-icon">🧘</div>
+                <h4>心态管理</h4>
+                <p>连败时休息5分钟、深呼吸。愤怒操作只会让你更快白给。保持冷静，每局都是新的开始。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Forum ===== -->
+<section id="forum" class="forum-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>💬 玩家论坛</h2>
+            <p>与千万玩家交流战术、分享战绩、组队开黑</p>
+        </div>
+
+        <div class="forum-header">
+            <div style="color:#6a7280;font-size:14px;">共 <span id="postCount">5</span> 篇帖子</div>
+            <button class="btn btn-primary" onclick="openForumForm()">✏️ 发布帖子</button>
+        </div>
+
+        <div id="forumPosts" class="forum-posts">
+            <!-- Posts injected by JS -->
+        </div>
+    </div>
+</section>
+
+<!-- ===== Forum Form Overlay ===== -->
+<div id="forumFormOverlay" class="forum-form-overlay">
+    <div class="forum-form">
+        <h3>📝 发布新帖</h3>
+        <form onsubmit="submitPost(event)">
+            <label>标题</label>
+            <input id="postTitle" type="text" placeholder="给帖子起个吸引人的标题..." required>
+
+            <label>分类</label>
+            <select id="postCategory">
+                <option value="攻略分享">攻略分享</option>
+                <option value="组队开黑">组队开黑</option>
+                <option value="枪械讨论">枪械讨论</option>
+                <option value="版本讨论">版本讨论</option>
+                <option value="战绩展示">战绩展示</option>
+                <option value="问答求助">问答求助</option>
+            </select>
+
+            <label>作者昵称</label>
+            <input id="postAuthor" type="text" placeholder="你的游戏昵称" required>
+
+            <label>内容</label>
+            <textarea id="postContent" placeholder="写下你想分享的内容..." required></textarea>
+
+            <div class="form-btns">
+                <button type="button" class="btn-close" onclick="closeForumForm()">取消</button>
+                <button type="submit" class="btn-submit">🚀 发布</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+    <div class="links">
+        <a href="#guides">攻略中心</a>
+        <a href="#weapons">枪械库</a>
+        <a href="#tips">技巧心得</a>
+        <a href="#forum">玩家论坛</a>
+    </div>
+    <p>© 2026 三角洲攻略站 · 本网站为玩家社区，非官方 · 游戏版权归腾讯天美工作室所有</p>
+</footer>
+
+<!-- ===== Toast ===== -->
+<div id="toast" class="toast"></div>
+
+<!-- ===== JavaScript ===== -->
+<script>
+    // ===== Navigation =====
+    function toggleNav() { document.getElementById('nav').classList.toggle('open'); }
+
+    // Close nav on link click (mobile)
+    document.querySelectorAll('header nav a').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('nav').classList.remove('open'));
+    });
+
+    // ===== Guide Tabs =====
+    function switchGuide(level, btn) {
+        document.querySelectorAll('.guides-grid').forEach(g => g.classList.remove('active'));
+        document.querySelectorAll('.guide-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(level).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // ===== Forum =====
+    let posts = [
+        { title: '新手求带！刚玩三天，这游戏怎么快速上手？', author: '战场新兵', category: '问答求助', content: '刚入坑三角洲行动，以前没玩过这类游戏。求大佬们指点一下初期该怎么练？', time: '10分钟前', replies: 12, views: 234 },
+        { title: 'M4A1最新配装分享，稳如老狗！', author: '压枪小王子', category: '枪械讨论', content: '分享一下我最近测试的M4配装，中远距离都非常稳，大家可以试试！', time: '1小时前', replies: 28, views: 567 },
+        { title: '今晚排位冲大师，来两个会报点的队友！', author: '冲分仔', category: '组队开黑', content: '目前钻石3，主玩突击位。找个会配合的固定队今晚冲大师段！', time: '3小时前', replies: 8, views: 123 },
+        { title: '新版本狙击枪大削？实测数据来了', author: '数据帝', category: '版本讨论', content: '新版本更新后我第一时间做了所有狙击枪的伤害测试，数据对比如下……', time: '5小时前', replies: 45, views: 1024 },
+        { title: '单人四排25杀吃鸡！这波操作什么水平？', author: '战神附体', category: '战绩展示', content: '残局1v4翻盘，最后决赛圈一穿三带走胜利。录像已发，大家品品！', time: '昨天', replies: 33, views: 892 },
+    ];
+
+    function renderPosts() {
+        const container = document.getElementById('forumPosts');
+        container.innerHTML = posts.map((p, i) => `
+            <div class="forum-post">
+                <div class="avatar">${p.author.charAt(0)}</div>
+                <div class="post-body">
+                    <div class="post-title">${p.title}</div>
+                    <div class="post-meta">
+                        <span>👤 ${p.author}</span>
+                        <span>🕐 ${p.time}</span>
+                        <span class="tag">${p.category}</span>
+                    </div>
+                </div>
+                <div class="post-stats">
+                    <div>💬 ${p.replies}</div>
+                    <div class="label">👁️ ${p.views}</div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('postCount').textContent = posts.length;
+    }
+
+    function openForumForm() { document.getElementById('forumFormOverlay').classList.add('show'); }
+    function closeForumForm() { document.getElementById('forumFormOverlay').classList.remove('show'); }
+
+    function submitPost(e) {
+        e.preventDefault();
+        const title = document.getElementById('postTitle').value.trim();
+        const category = document.getElementById('postCategory').value;
+        const author = document.getElementById('postAuthor').value.trim();
+        const content = document.getElementById('postContent').value.trim();
+
+        if (!title || !author || !content) return;
+
+        posts.unshift({
+            title,
+            author,
+            category,
+            content,
+            time: '刚刚',
+            replies: 0,
+            views: 1,
+        });
+
+        renderPosts();
+        closeForumForm();
+        document.querySelector('form').reset();
+        showToast('✅ 帖子发布成功！');
+    }
+
+    // ===== Toast =====
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Close form on overlay click
+    document.getElementById('forumFormOverlay').addEventListener('click', function(e) {
+        if (e.target === this) closeForumForm();
+    });
+
+    // ===== Init =====
+    renderPosts();
+</script>
+</body>
+</html>
